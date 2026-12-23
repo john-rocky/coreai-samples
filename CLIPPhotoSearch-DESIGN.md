@@ -7,11 +7,9 @@ numbers in `knowledge/apple-models-bench.md`: CLIP fp16 on ANE = **3.68 ms/infer
 
 ## Why this app
 
-- Most-requested CV demo genre; instantly understandable in a 15-second video.
-- Shows the zoo's unique angle: official recipe + `--dtype float16` + ANE = numbers
-  nobody else publishes.
-- Foundation for the embeddings pillar (same index/search machinery reused for text
-  RAG later).
+- Most-requested CV demo genre.
+- Shows the official recipe + `--dtype float16` + ANE.
+- The same index/search machinery can be reused for text RAG.
 
 ## Model plumbing (the one real design decision)
 
@@ -44,7 +42,7 @@ both towers run on every call.
   fp16 artifact embedded in the app (289 MB) or downloaded from HF on first run
   (zoo in-app-download pattern from CoreAIChat).
 
-## Privacy story (for the post)
+## Privacy
 
 Photos never leave the device; no network after model download; index is a local file.
 
@@ -54,5 +52,5 @@ Photos never leave the device; no network after model download; index is a local
   (export saves the HF processor? if not, ship tokenizer.json alongside).
 - Measure end-to-end per-photo cost incl. decode/resize (CPU side may dominate the
   3.7 ms ANE inference; batch the resize on a utility queue).
-- iPhone CV harness numbers first (same .aimodel on A19 ANE) — blocked on device
-  session availability; Mac numbers above are the planning basis.
+- iPhone CV harness numbers first (same .aimodel on A19 ANE); Mac numbers above are the
+  planning basis.
